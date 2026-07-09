@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вайб-Студия | Классика</title>
+    
+    <!-- Подключение красивых классических шрифтов от Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Базовые настройки и цветовая палитра */
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #4a4a4a;
+            --bg-color: #fcfcfc;
+            --accent-color: #c9a050; /* Приглушенный золотой оттенок */
+            --section-bg: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(252, 252, 252, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Главный экран (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(252, 252, 252, 0.9), rgba(252, 252, 252, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80') center/cover;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        /* Общие стили для секций */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 20px auto 0;
+        }
+
+        /* Секция "Обо мне" */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background-color: var(--section-bg);
+            border-radius: 4px;
+            object-fit: cover;
+            box-shadow: 15px 15px 0px var(--accent-color);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+        }
+
+        /* Секция "Студия" */
+        .studio-section {
+            background-color: var(--section-bg);
+            max-width: 100%;
+            padding: 100px 20px;
+        }
+
+        .studio-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        footer h2 {
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Скрываем меню на мобилках для простоты */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Вайб-Студия.</a>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#studio">Студия</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <header class="hero">
+        <h1>Эстетика & Технологии</h1>
+        <p>Разработка премиальных веб-интерфейсов и умных ботов для вашего бизнеса. Строгий подход, чистый код, безупречный результат.</p>
+        <a href="#contact" class="btn">Обсудить проект</a>
+    </header>
+
+    <!-- Секция Обо мне -->
+    <section id="about">
+        <h2 class="section-title">Обо мне</h2>
+        <div class="about-grid">
+            <!-- Сюда потом можно вставить реальную ссылку на фото вместо градиента -->
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80" alt="Мое фото" class="about-image">
+            <div class="about-text">
+                <h3>Привет, я основатель Вайб-Студии</h3>
+                <p>Я занимаюсь программированием и созданием цифровых продуктов. Моя главная цель — делать интерфейсы, которые не только красиво выглядят, но и приносят реальную пользу.</p>
+                <p>Несмотря на мой юный возраст, я подхожу к работе максимально ответственно. Строгое соблюдение дедлайнов, внимание к деталям и чистый код — это база, на которой строится каждый мой проект.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция О студии -->
+    <div class="studio-section" id="studio">
+        <div class="studio-container">
+            <h2 class="section-title">О студии</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h4>Веб-разработка</h4>
+                    <p>Создание современных сайтов, лендингов и визиток. От строгой классики до сложных интерактивных 3D-решений.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h4>Telegram Боты</h4>
+                    <p>Автоматизация процессов вашего бизнеса. Разработка умных ботов любой сложности для общения с клиентами и продаж.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h4>UI/UX Дизайн</h4>
+                    <p>Проектирование удобных и понятных пользовательских интерфейсов. Каждая кнопка находится на своем месте.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал / Контакты -->
+    <footer id="contact">
+        <h2>Готовы начать сотрудничество?</h2>
+        <p>Свяжитесь со мной, и мы обсудим детали вашего будущего проекта.</p>
+        <div class="footer-links">
+            <a href="https://t.me/Podneb3s_fog" target="_blank">Telegram</a>
+            <a href="#">GitHub</a>
+            <a href="#">Почта</a>
+        </div>
+    </footer>
+
+</body>
+</html>
